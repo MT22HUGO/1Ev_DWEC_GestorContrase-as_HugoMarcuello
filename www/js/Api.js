@@ -39,4 +39,16 @@ class Api {
         }
         return await response.json();
     }
+
+    async createCategory(category) {
+        const response = await fetch(`${this.url}/categories`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(category)
+        });
+        if (!response.ok) {
+            throw new Error(`Error ${response.status}`);
+        }
+        return await response.json();
+    }
 }
