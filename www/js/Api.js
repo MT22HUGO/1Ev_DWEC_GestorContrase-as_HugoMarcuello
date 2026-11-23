@@ -27,4 +27,16 @@ class Api {
         }
         return await response.json();
     }
+
+    async createSite(id, site) {
+        const response = await fetch(`${this.url}/categories/${id}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(site)
+        });
+        if (!response.ok) {
+            throw new Error(`Error ${response.status}`);
+        }
+        return await response.json();
+    }
 }
