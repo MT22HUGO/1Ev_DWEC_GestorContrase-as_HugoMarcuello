@@ -19,4 +19,12 @@ class Api {
         }
         return await response.json();
     }
+
+    async getSites() {
+        const response = await fetch(`${this.url}/sites`);
+        if (!response.ok) {
+            throw new Error(`Error ${response.status}`);
+        }
+        return await response.json();
+    }
 }
