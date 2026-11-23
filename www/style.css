@@ -1,0 +1,15 @@
+body {
+    background-color: rgba(0, 0, 0, 0.938);
+    color: rgb(220, 220, 220);
+}
+
+.cabecera {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 10%;
+}
+
+h1 {
+    font-size: 50px;
+}
