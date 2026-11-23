@@ -51,4 +51,14 @@ class Api {
         }
         return await response.json();
     }
+
+    async deleteSite(id) {
+        const response = await fetch(`${this.url}/sites/${id}`, {
+            method: "DELETE"
+        });
+        if (!response.ok) {
+            throw new Error(`Error ${response.status}`);
+        }
+        return response.ok
+    }
 }
