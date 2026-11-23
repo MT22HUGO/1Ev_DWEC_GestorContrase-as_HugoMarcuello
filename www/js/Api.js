@@ -1,0 +1,14 @@
+class Api {
+
+    constructor() {
+        this.url = "http://127.0.0.1:3000";
+    }
+
+    async getCategories() {
+        const response = await fetch(`${this.url}/categories`);
+        if (!response.ok) {
+            throw new Error(`Error ${response.status}`);
+        }
+        return await response.json();
+    }
+}
