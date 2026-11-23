@@ -61,4 +61,14 @@ class Api {
         }
         return response.ok
     }
+
+    async deleteCategory(id) {
+        const response = await fetch(`${this.url}/categories/${id}`, {
+            method: "DELETE"
+        });
+        if (!response.ok) {
+            throw new Error(`Error ${response.status}`);
+        }
+        return response.ok
+    }
 }
