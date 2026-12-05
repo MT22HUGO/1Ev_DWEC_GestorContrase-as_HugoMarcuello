@@ -7,23 +7,26 @@ async function mostrarCategorias() {
             return `
             <tr>
                 <td class="categoria" data-id="${categoria.id}">
-                ${categoria.name}</td>
+                ${categoria.name}
+                <svg class="borrar" data-id="${categoria.id}" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash preview-icon"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></td>
             </tr>
             `;
         }).join("");
+
         document.querySelectorAll(".categoria").forEach(boton => {
             boton.addEventListener("click", () => {
                 const idCategoria = boton.dataset.id;
                 cargarSites(idCategoria);
             })
         })
-        
-        const descripcion = document.getElementById("descripcion")
-        descripcion.addEventListener("click", () => {
-        document.querySelectorAll(".descripcion").forEach(elemento => {
-            elemento.classList.toggle("ocultar");
-        });
+
+        document.querySelectorAll(".borrar").forEach(boton => {
+            boton.addEventListener("click", () => {
+                const idCategoria = boton.dataset.id;
+                eliminarCategoria(idCategoria);
             })
+        })
+
     } catch (error) {
         console.error(error.message);
     }
@@ -59,5 +62,21 @@ async function cargarSites(idCategoria) {
         }).join("");
     } catch (error) {
         console.error(error.message);
+    }
+}
+
+const descripcion = document.getElementById("descripcion")
+descripcion.addEventListener("click", () => {
+    document.querySelectorAll(".descripcion").forEach(elemento => {
+        elemento.classList.toggle("ocultar");
+    });
+})
+
+async function eliminarCategoria(idCategoria) {
+   try{
+    await api.deleteCategory(idCategoria)
+    } catch (error) {
+        console.error(error.message);
+        mostrarCategorias()
     }
 }
