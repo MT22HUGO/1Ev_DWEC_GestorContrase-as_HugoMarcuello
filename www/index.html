@@ -24,15 +24,17 @@
       <h1> Pass saver</h1>
     </div>
     <hr>
-
     <div class="tablas">
       <div>
         <button class="btnCategoria">Añadir Categoria</button>
         <table class="tablaCategorias">
           <thead>
-          <tr>
-            <th>Categorias</th>
-          </tr>
+            <tr>
+              <th>Categorias <label class="buscador" for="buscadorCategorias"></label>
+                <input id="buscadorCategorias" type="search" placeholder="Nombre de categoría">
+              </th>
+
+            </tr>
           </thead>
           <tbody id="categorias">
           </tbody>
@@ -42,19 +44,22 @@
         <button id="btnSite" type="button" disabled>Añadir Sitio</button>
         <h2 id="tituloSite"></h2>
         <hr>
+        <label class="buscador" for="buscadorSites">Buscar sitio</label>
+        <input id="buscadorSites" type="search" placeholder="Nombre del sitio">
         <table class="tablaSitios">
           <thead>
-          <tr>
-            <th>Sitio</th>
-            <th>Usuario</th>
-            <th>Contraseña</th>
-            <th>Fecha creacion</th>
-            <th>Acciones</th>
-            <th id="descripcion">Descripcion 
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-square-mouse-pointer preview-icon"><path d="M12.034 12.681a.498.498 0 0 1 .647-.647l9 3.5a.5.5 0 0 1-.033.943l-3.444 1.068a1 1 0 0 0-.66.66l-1.067 3.443a.5.5 0 0 1-.943.033z"/><path d="M21 11V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6"/></svg></th>
-          </tr>
+            <tr>
+              <th>Sitio</th>
+              <th>Usuario</th>
+              <th>Contraseña</th>
+              <th>Fecha creacion</th>
+              <th>Acciones</th>
+              <th id="descripcion">Descripcion
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"class="lucide lucide-square-mouse-pointer preview-icon"><path  d="M12.034 12.681a.498.498 0 0 1 .647-.647l9 3.5a.5.5 0 0 1-.033.943l-3.444 1.068a1 1 0 0 0-.66.66l-1.067 3.443a.5.5 0 0 1-.943.033z" /><path d="M21 11V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6" /></svg>
+              </th>
+            </tr>
           </thead>
-          <tbody id = "sites">
+          <tbody id="sites">
           </tbody>
         </table>
       </div>

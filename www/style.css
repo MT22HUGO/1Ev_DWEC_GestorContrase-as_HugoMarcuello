@@ -38,6 +38,24 @@ button:disabled {
     opacity: 0.6;
 }
 
+.buscador {
+    display: block;
+    margin-bottom: 8px;
+}
+
+#buscadorCategorias,
+#buscadorSites {
+    box-sizing: border-box;
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 10px;
+    border: 1px solid rgba(178, 0, 178, 0.915);
+    border-radius: 5px;
+    background-color: rgb(20, 20, 20);
+    color: inherit;
+    font: inherit;
+}
+
 .tablas {
     margin-top: 30px;
     display: grid;
