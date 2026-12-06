@@ -33,6 +33,11 @@ button:hover {
     transform: scale(1.02);
 }
 
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
 .tablas {
     margin-top: 30px;
     display: grid;
@@ -167,4 +172,34 @@ a {
 
 .errorCategoria {
     color: #ff8a8a;
+}
+
+.formularioSite {
+    max-width: 420px;
+    margin: 40px auto;
+}
+
+#formSite {
+    display: grid;
+    gap: 12px;
+}
+
+#formSite input,
+#formSite textarea {
+    padding: 10px;
+    border: 1px solid gainsboro;
+    border-radius: 5px;
+    background-color: rgb(20, 20, 20);
+    color: inherit;
+    font: inherit;
+}
+
+.campoContrasena {
+    display: flex;
+    gap: 10px;
+}
+
+.campoContrasena input {
+    flex: 1;
+    min-width: 0;
 }
