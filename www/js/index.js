@@ -22,6 +22,8 @@ async function mostrarCategorias() {
         document.querySelectorAll(".categoria").forEach(boton => {
             boton.addEventListener("click", () => {
                 const idCategoria = boton.dataset.id;
+                categoriaSeleccionada = idCategoria;
+                document.getElementById("btnSite").disabled = false;
                 cargarSites(idCategoria);
             })
         })
@@ -39,6 +41,11 @@ async function mostrarCategorias() {
     }
 }
 mostrarCategorias()
+
+// Añade un evento click al botón añadir sitios para ir al formulario
+document.getElementById("btnSite").addEventListener("click", () => {
+    window.location.href = `site-form.html?categoria=${categoriaSeleccionada}`
+})
 
 // Modal para añadir categorias
 const modalCategoria = document.getElementById("modalCategoria")
@@ -71,7 +78,8 @@ nombreCategoria.addEventListener("blur", () => {
 })
 
 // Envia el formulario para crear la nueva categoria
-formCategoria.addEventListener("submit", () => {
+formCategoria.addEventListener("submit", async (e) => {
+    e.preventDefault();
 
     const nombre = nombreCategoria.value.trim()
 
@@ -80,10 +88,9 @@ formCategoria.addEventListener("submit", () => {
     }
 
     try {
-        api.createCategory({ name: nombre })
+        await api.createCategory({ name: nombre })
     } catch (error) {
         console.error(error.message)
-        return
     }
 
     modalCategoria.close()
@@ -115,7 +122,7 @@ async function cargarSites(idCategoria) {
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil preview-icon"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
                 </div>
                 </td>
-                <td class="descripcion ocultar">${site.description}</td>              
+                <td class="descripcion ocultar">${site.description || ""}</td>
             </tr>
             `;
         }).join("");
