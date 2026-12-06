@@ -73,7 +73,7 @@ formSite.addEventListener("submit", async (e) => {
     const usuario = campos.user.value.trim();
     const contrasena = campos.password.value;
 
-    if (!nombre || !usuario || !esValida) {
+    if (!nombre || !usuario || !esContrasenaSegura(contrasena)) {
         return;
     }
 
