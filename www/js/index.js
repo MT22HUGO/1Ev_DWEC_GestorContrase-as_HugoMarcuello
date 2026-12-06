@@ -40,6 +40,57 @@ async function mostrarCategorias() {
 }
 mostrarCategorias()
 
+// Modal para añadir categorias
+const modalCategoria = document.getElementById("modalCategoria")
+const formCategoria = document.getElementById("formCategoria")
+const nombreCategoria = document.getElementById("nombreCategoria")
+const errorCategoria = document.getElementById("errorCategoria")
+
+// Abre el modal
+document.querySelector(".btnCategoria").addEventListener("click", () => {
+    formCategoria.reset()
+    modalCategoria.showModal()
+    nombreCategoria.focus()
+    errorCategoria.hidden = true
+})
+
+// Cierra el modal
+document.getElementById("cancelarModalCategoria").addEventListener("click", () => {
+    modalCategoria.close()
+})
+
+// Valida el formulario del modal
+nombreCategoria.addEventListener("blur", () => {
+    errorCategoria.hidden = true
+    const nombre = nombreCategoria.value.trim()
+
+    if (!nombre) {
+        errorCategoria.textContent = "Introduce un nombre para la categoría."
+        errorCategoria.hidden = false
+    }
+})
+
+// Envia el formulario para crear la nueva categoria
+formCategoria.addEventListener("submit", () => {
+
+    const nombre = nombreCategoria.value.trim()
+
+    if (!nombre) {
+        return
+    }
+
+    try {
+        api.createCategory({ name: nombre })
+    } catch (error) {
+        console.error(error.message)
+        return
+    }
+
+    modalCategoria.close()
+    formCategoria.reset()
+    mostrarCategorias()
+})
+
 // Carga los sitios pertenecientes a una categoría
 async function cargarSites(idCategoria) {
     try {
