@@ -59,6 +59,19 @@
         </table>
       </div>
     </div>
+
+    <dialog id="modalCategoria">
+      <form id="formCategoria">
+        <h2 id="tituloModalCategoria">Añadir categoría</h2>
+        <label for="nombreCategoria">Nombre de la categoría</label>
+        <input id="nombreCategoria" name="name" type="text" required>
+        <p id="errorCategoria" class="errorCategoria" role="alert" hidden></p>
+        <div class="accionesModal">
+          <button id="cancelarModalCategoria" type="button">Cancelar</button>
+          <button type="submit">Guardar</button>
+        </div>
+      </form>
+    </dialog>
   </main>
 </body>
 </html>

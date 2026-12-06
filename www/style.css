@@ -126,3 +126,45 @@ a {
 .ocultar{
     display: none;
 }
+
+#modalCategoria {
+    width: 400px;
+    border: 2px solid rgba(178, 0, 178, 0.915);
+    border-radius: 10px;
+    background-color: rgb(35, 35, 35);
+    color: rgb(220, 220, 220);
+}
+
+#modalCategoria::backdrop {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+#formCategoria {
+    display: grid;
+    gap: 14px;
+}
+
+
+#nombreCategoria {
+    padding: 10px;
+    border: 1px solid gainsboro;
+    border-radius: 5px;
+    background-color: rgb(20, 20, 20);
+    color: inherit;
+    font: inherit;
+}
+
+.accionesModal {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.accionesModal button {
+    margin-bottom: 0;
+}
+
+.errorCategoria {
+    color: #ff8a8a;
+}
