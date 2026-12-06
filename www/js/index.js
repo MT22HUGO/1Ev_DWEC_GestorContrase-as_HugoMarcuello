@@ -2,6 +2,30 @@ const api = new Api();
 
 let categoriaSeleccionada = null;
 
+const buscadorCategorias = document.getElementById("buscadorCategorias")
+const buscadorSites = document.getElementById("buscadorSites")
+
+// Filtra las categorías por el nombre escrito
+function filtrarCategorias() {
+    const texto = buscadorCategorias.value.trim().toLowerCase()
+
+    document.querySelectorAll(".categoria").forEach(categoria => {
+        categoria.closest("tr").hidden = !categoria.textContent.toLowerCase().includes(texto)
+    })
+}
+
+// Filtra los sitios por el nombre escrito
+function filtrarSites() {
+    const texto = buscadorSites.value.trim().toLowerCase()
+
+    document.querySelectorAll("#sites tr").forEach(fila => {
+        fila.hidden = !fila.cells[0].textContent.toLowerCase().includes(texto)
+    })
+}
+
+// Actualiza los resultados mientras se escribe en los buscadores
+buscadorCategorias.addEventListener("input", filtrarCategorias)
+buscadorSites.addEventListener("input", filtrarSites)
 
 // Muestra todas las categorías en la tabla
 async function mostrarCategorias() {
@@ -17,12 +41,14 @@ async function mostrarCategorias() {
             </tr>
             `;
         }).join("");
+        filtrarCategorias()
 
         // Añade un evento click a cada categoría para cargar sus sitios
         document.querySelectorAll(".categoria").forEach(boton => {
             boton.addEventListener("click", () => {
                 const idCategoria = boton.dataset.id;
                 categoriaSeleccionada = idCategoria;
+                document.getElementById("tituloSite").textContent = boton.textContent.trim();
                 document.getElementById("btnSite").disabled = false;
                 cargarSites(idCategoria);
             })
@@ -126,6 +152,7 @@ async function cargarSites(idCategoria) {
             </tr>
             `;
         }).join("");
+        filtrarSites()
 
         // Añade un evento click a cada icono para eliminar su sitio
         document.querySelectorAll(".borrarSite").forEach(boton => {
